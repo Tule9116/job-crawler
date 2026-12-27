@@ -1,0 +1,148 @@
+{
+ "meta": {
+  "nbHits": 3,
+  "nbPages": 1,
+  "page": 0,
+  "hitsPerPage": 50
+ },
+ "data": [
+  {
+   "jobId": 2130424,
+   "jobTitle": "Senior Expert, Customer Experience Technology (Công Nghê Trải Nghiệm Khách Hàng)",
+   "jobUrl": "https://www.vietnamworks.com/senior-expert-customer-experience-technology-cong-nghe-trai-nghiem-khach-hang-1794393578942002812-2130424-jv",
+   "alias": "senior-expert-customer-experience-technology-cong-nghe-trai-nghiem-khach-hang-1794393578942002812",
+   "companyId": 415310,
+   "companyName": "Công ty Cổ Phần Hạ Tầng Hàng Không Masterise",
+   "workingLocations": [
+    {
+     "cityNameVI": "Hà Nội"
+    },
+    {
+     "cityNameVI": "Bắc Ninh"
+    }
+   ],
+   "skills": [
+    {
+     "skillName": "Customer Experience Management"
+    },
+    {
+     "skillName": "Digital Product Management"
+    },
+    {
+     "skillName": "User Experience"
+    }
+   ],
+   "jobLevelVI": "Trưởng phòng",
+   "yearsOfExperience": 8,
+   "jobFunction": {
+    "parentId": 5,
+    "parentName": "Information Technology/Telecommunications",
+    "children": [
+     {
+      "name": "Data Engineer/Data Analyst/AI"
+     }
+    ]
+   },
+   "salaryMin": 0,
+   "salaryMax": 0,
+   "salaryCurrency": "USD",
+   "isSalaryVisible": false,
+   "approvedOn": "2026-11-11T17:39:38+07:00",
+   "onlineOn": "2026-12-05T18:00:00+07:00",
+   "expiredOn": "2026-12-11T23:59:59+07:00",
+   "isShowContact": true,
+   "contactName": "Nguyen Van A",
+   "emailAddress": "hr.a@example.com"
+  },
+  {
+   "jobId": 2121305,
+   "jobTitle": "Business Project Associate (China Market Preferred)",
+   "jobUrl": "https://www.vietnamworks.com/business-project-associate-china-market-preferred-2121305-jv",
+   "alias": "business-project-associate-china-market-preferred",
+   "companyId": 261587,
+   "companyName": "Athena Studio",
+   "workingLocations": [
+    {
+     "cityNameVI": "Hồ Chí Minh"
+    }
+   ],
+   "skills": [
+    {
+     "skillName": "Game Publishing"
+    },
+    {
+     "skillName": "Business Development"
+    },
+    {
+     "skillName": "Product Evaluations"
+    }
+   ],
+   "jobLevelVI": "Nhân viên",
+   "yearsOfExperience": 3,
+   "jobFunction": {
+    "parentId": 5,
+    "parentName": "Information Technology/Telecommunications",
+    "children": [
+     {
+      "name": "IT Product Management/Project Management"
+     }
+    ]
+   },
+   "salaryMin": 0,
+   "salaryMax": 0,
+   "salaryCurrency": "USD",
+   "isSalaryVisible": false,
+   "approvedOn": "2026-11-20T11:57:29+07:00",
+   "onlineOn": "2026-12-05T19:00:00+07:00",
+   "expiredOn": "2026-12-20T23:59:59+07:00",
+   "isShowContact": false,
+   "contactName": "Tran Thi B",
+   "emailAddress": "b@example.com"
+  },
+  {
+   "jobId": 2134872,
+   "jobTitle": "Database Administrator",
+   "jobUrl": "https://www.vietnamworks.com/database-administrator-1795597907831328858-2134872-jv",
+   "alias": "database-administrator-1795597907831328858",
+   "companyId": 18364,
+   "companyName": "Navigos Group",
+   "workingLocations": [
+    {
+     "cityNameVI": "Hồ Chí Minh"
+    }
+   ],
+   "skills": [
+    {
+     "skillName": "Database Development"
+    },
+    {
+     "skillName": "Database Design"
+    },
+    {
+     "skillName": "Loop Tuning"
+    }
+   ],
+   "jobLevelVI": "Nhân viên",
+   "yearsOfExperience": 2,
+   "jobFunction": {
+    "parentId": 5,
+    "parentName": "Information Technology/Telecommunications",
+    "children": [
+     {
+      "name": "Database Administration"
+     }
+    ]
+   },
+   "salaryMin": 1000,
+   "salaryMax": 1500,
+   "salaryCurrency": "USD",
+   "isSalaryVisible": true,
+   "approvedOn": "2026-11-25T16:11:47+07:00",
+   "onlineOn": "2026-12-05T17:00:00+07:00",
+   "expiredOn": "2026-12-25T23:59:59+07:00",
+   "isShowContact": false,
+   "contactName": "HR Department",
+   "emailAddress": ""
+  }
+ ]
+}

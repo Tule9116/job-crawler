@@ -1,0 +1,18 @@
+# Never send these into the image
+.env
+.env.*
+*-key.json
+*credentials*.json
+.venv/
+data/
+tests/
+docs/
+infra/
+.github/
+.git/
+**/__pycache__/
+.pytest_cache/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.DS_Store

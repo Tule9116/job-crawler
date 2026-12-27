@@ -1,0 +1,16 @@
+raw_level,level_group,level_order
+thực tập sinh,Intern,0
+sinh viên/ thực tập sinh,Intern,0
+thực tập,Intern,0
+thực tập sinh/sinh viên,Intern,0
+mới tốt nghiệp,Fresher,1
+nhân viên,Staff,2
+chuyên viên,Staff,2
+chuyên viên cấp cao,Senior,3
+trưởng nhóm,Lead,4
+trưởng nhóm / giám sát,Lead,4
+trưởng phòng,Manager,5
+phó giám đốc,Director,6
+giám đốc,Director,6
+giám đốc và cấp cao hơn,Director,6
+tất cả cấp bậc,All levels,9

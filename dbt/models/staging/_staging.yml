@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_jobs
+    description: One row per job per crawl day, both sources, cleaned. Contains recruiter PII.
+    columns:
+      - name: job_key
+        description: "<source>-<source_job_id>, unique per job across sources"
+        data_tests: [not_null]
+      - name: source
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [topdev, vietnamworks]
+      - name: crawled_date
+        data_tests: [not_null]
+      - name: job_fingerprint
+        description: md5 of source + company + normalized title + cities; used to spot reposts
+      - name: recruiter_name
+        description: PII. Only kept when the source shows contacts publicly.
+      - name: recruiter_email
+        description: PII. Only kept when the source shows contacts publicly.
+
+  - name: int_source_days
+    description: >
+      The days each source was crawled successfully (= has rows in raw), with the previous and next
+      such day. A job is "expired" on the next successful day of ITS source on which it is missing,
+      so a BLOCKED day does not expire every job of that source.
+    columns:
+      - name: source
+        data_tests: [not_null]
+      - name: crawl_date
+        data_tests: [not_null]
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [source, crawl_date]
+
+seeds:
+  - name: job_level_map
+    description: Maps each source's Vietnamese level names (lowercased) to one level group.
+    columns:
+      - name: raw_level
+        data_tests: [unique, not_null]

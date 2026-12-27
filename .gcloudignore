@@ -1,0 +1,15 @@
+# Files NOT uploaded by `gcloud builds submit` (same idea as .dockerignore)
+.gcloudignore
+.env
+.env.*
+*-key.json
+*credentials*.json
+.venv/
+data/
+.git/
+**/__pycache__/
+.pytest_cache/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+.DS_Store

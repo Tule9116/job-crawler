@@ -1,0 +1,16 @@
+# No secrets here. "oauth" uses Application Default Credentials:
+#   - on your laptop: `gcloud auth application-default login`
+#   - on Cloud Run: the service account attached to the job
+job_market:
+  target: prod
+  outputs:
+    prod:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: staging
+      location: "{{ env_var('BQ_LOCATION', 'US') }}"
+      threads: 4
+      job_execution_timeout_seconds: 300
+      job_retries: 1
+      maximum_bytes_billed: 1000000000   # 1 GB per query: a runaway query fails instead of costing money

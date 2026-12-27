@@ -1,0 +1,36 @@
+name: job_market
+version: "1.0.0"
+profile: job_market
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  usd_vnd: 26000                 # fixed rate for comparing salaries; good enough for a market view
+  topdev_it_categories: ["1"]    # TopDev job_category_id values that are IT jobs
+  repost_window_days: 30         # a new id with the same fingerprint within this window is a repost
+  reprocess_days: 3              # incremental models rebuild this many recent days
+  retired_sources: ["topdev"]      # sources we no longer crawl (JC-004); history and reparse still work
+
+models:
+  job_market:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: mart
+      +materialized: table
+    analytics:
+      +schema: analytics
+      +materialized: view
+
+seeds:
+  job_market:
+    +schema: staging

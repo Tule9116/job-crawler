@@ -1,0 +1,79 @@
+version: 2
+
+models:
+  - name: fct_job_daily
+    description: One row per job per day it was seen (daily snapshot). No PII.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [job_key, snapshot_date]
+    columns:
+      - name: job_key
+        data_tests: [not_null]
+      - name: attr_hash
+        data_tests: [not_null]
+
+  - name: dim_job_history
+    description: >
+      SCD2: one row per version of a job. valid_to is exclusive and NULL while current.
+      start_reason: first_seen | reappeared | changed. end_reason: changed | disappeared | NULL.
+    columns:
+      - name: job_version_key
+        data_tests: [unique, not_null]
+      - name: start_reason
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [first_seen, reappeared, changed]
+
+  - name: dim_job
+    description: One row per job with its life cycle and latest content. Contains recruiter PII.
+    columns:
+      - name: job_key
+        data_tests: [unique, not_null]
+      - name: first_seen
+        data_tests: [not_null]
+      - name: recruiter_name
+        description: PII. Masked in analytics.jobs_current.
+      - name: recruiter_email
+        description: PII. Masked in analytics.jobs_current.
+      - name: repost_of_job_key
+        description: Older job (same source, company, title, cities) this one re-posts; NULL if original.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_job')
+                field: job_key
+
+  - name: mart_daily_counts
+    description: IT jobs per source per crawl day. Hide is_baseline_day in trend charts.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [source, snapshot_date]
+
+  - name: mart_skill_demand
+    description: Active IT jobs per skill per source per day.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, source, skill_key]
+
+  - name: mart_salary_by_level
+    description: Salary quartiles (million VND / month) by level, last 30 days, jobs that show a salary.
+
+  - name: mart_field_completeness
+    description: Share of jobs with each important field filled, per source per day; watches silent schema drift.
+    data_tests:
+      - unique_combination:
+          arguments:
+            columns: [snapshot_date, source]
+
+  - name: mart_pipeline_health
+    description: Final status per day x stage x source, attempts, and 7-day success rate.
+    columns:
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [SUCCESS, FAILED, BLOCKED]

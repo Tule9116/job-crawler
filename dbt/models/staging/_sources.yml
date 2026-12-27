@@ -1,0 +1,33 @@
+version: 2
+
+sources:
+  - name: raw
+    description: One table per source, one partition per crawl day (loaded by `python -m crawler crawl`).
+    config:
+      loaded_at_field: crawled_at
+      freshness:
+        warn_after: {count: 26, period: hour}
+        error_after: {count: 50, period: hour}
+    tables:
+      - name: topdev_jobs
+        config: {freshness: null}
+        description: Every job seen on topdev.vn search pages that day (all categories). Retired on 2026-12-20; historical only (JC-004).
+        columns:
+          - name: source_job_id
+            data_tests: [not_null]
+      - name: vietnamworks_jobs
+        description: Every IT job (jobFunction 5) returned by the VietnamWorks search API that day.
+        columns:
+          - name: source_job_id
+            data_tests: [not_null]
+
+  - name: ops
+    description: Run log written by every stage (crawl, reparse, transform).
+    tables:
+      - name: pipeline_runs
+        columns:
+          - name: status
+            data_tests:
+              - accepted_values:
+                  arguments:
+                    values: [SUCCESS, FAILED, BLOCKED]

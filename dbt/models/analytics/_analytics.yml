@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: jobs_current
+    description: Active IT jobs with recruiter contacts masked. Safe for analysts.
+    columns:
+      - name: job_key
+        data_tests: [unique, not_null]
+      - name: recruiter_email_masked
+        description: "***@domain"
+  - name: daily_counts
+    description: Same as mart.mart_daily_counts.
+  - name: skill_demand
+    description: Same as mart.mart_skill_demand.
+  - name: salary_by_level
+    description: Same as mart.mart_salary_by_level.
+  - name: pipeline_health
+    description: Same as mart.mart_pipeline_health.
