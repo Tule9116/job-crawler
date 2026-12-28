@@ -6,6 +6,7 @@ A daily pipeline that collects public IT job ads from Vietnamese job sites (Viet
 
 **Stack:** Python · Google Cloud Storage · BigQuery · dbt · Cloud Run Jobs · Cloud Scheduler · GitHub Actions (CI) · Looker Studio
 
+![Looker Studio dashboard: new and active jobs per day, top skills, salary by level](docs/images/dashboard.png)
 ```
 Cloud Scheduler 01:00 ─▶ Cloud Run job "crawl" ─▶ GCS bronze (raw pages, gzip) ─▶ BigQuery raw
 Cloud Scheduler 02:00 ─▶ Cloud Run job "transform" ─▶ dbt: staging ─▶ mart (SCD2, marts) ─▶ analytics (masked views)
