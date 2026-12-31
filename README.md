@@ -1,6 +1,7 @@
 # VN IT Job Market Pipeline
 
-> Built, not yet deployed. The design is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+> Collecting data since 2026-12-06: 16 crawl days as of 2026-12-31, ~500 active jobs tracked per day.
+> Runs on my laptop with `run_daily.sh` for now; the Cloud Run + Cloud Scheduler deploy is scripted in `infra/` and is the next step.
 
 A daily pipeline that collects public IT job ads from Vietnamese job sites (VietnamWorks; TopDev was retired on 2026-12-20, see JC-004) into a data lake (GCS) and a data warehouse (BigQuery). It tracks active, new, reposted and expired jobs over time, keeps a full SCD2 history, and masks recruiter contacts for analysts. It is run like a team pipeline, with tickets, incidents and postmortems.
 
